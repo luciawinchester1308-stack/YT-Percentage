@@ -1597,9 +1597,8 @@
     const remaining = total - viewed;
     if(!(total > 0)) return '0,00';
     if(remaining <= 0.0005) return '∞';
-    const r = Math.floor((Math.max(0, viewed) / remaining) * 100 + 1e-9) / 100; // truncated, like the percentage
-    return r.toFixed(2).replace('.', ',');
-  }
+    const r = Math.floor((Math.max(0, viewed) / remaining) * 1000 + 1e-9) / 1000; // truncated, like the percentage
+    return r.toFixed(3).replace('.', ',');
 
   function setReadoutMode(m){
     readoutMode = m;
